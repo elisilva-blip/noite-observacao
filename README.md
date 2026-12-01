@@ -1,7 +1,7 @@
 # Nós e o Céu · Noite de Observação Astronômica
 
 **Aluna:** Nathiele Silva
-**Disciplina:** Programação Web I (Projeto Integrador)
+**Disciplina:** Programação Web I
 **Tema:** Landing page de evento
 
 ## Descrição
