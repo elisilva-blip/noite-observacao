@@ -1,0 +1,244 @@
+/* ===== 1. VARIÁVEIS ===== */
+:root {
+  --cor-fundo: #10111F;
+  --cor-superficie: #1F2451;
+  --cor-superficie-2: #3E4577;
+  --cor-borda: #5B5C8F;
+  --cor-malva: #97739F;
+  --cor-lilas: #B79BC2;
+  --cor-texto: #F3EAF2;
+  --cor-texto-suave: #E8D5DE;
+  --cor-destaque: #F2C879;
+  --cor-destaque-hover: #FFDDA0;
+  --painel: rgba(7, 9, 26, .9);      /* fundo dos painéis (mais opaco) */
+  --linha: rgba(183, 155, 194, .3);
+  --fonte: "Jost", "Segoe UI", system-ui, sans-serif;
+  --fonte-titulo: "Playfair Display", Georgia, serif;
+}
+
+/* ===== 2. BASE E CÉU ESTRELADO (só CSS) ===== */
+ul { padding-left: 0; margin-bottom: 0; }
+figure { margin: 0; }
+html { background:
+  radial-gradient(ellipse 30% 60% at 65% 30%, rgba(151,115,159,.18), transparent 70%),
+  radial-gradient(ellipse 25% 50% at 35% 70%, rgba(91,92,143,.2), transparent 70%),
+  linear-gradient(#04050d, #080a1c 40%, #0b0e2a 70%, #05060d); background-attachment: fixed; }
+/* Camadas de estrelas: padrões de tamanhos diferentes que se repetem */
+body::before, body::after { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+body::before { background:
+  radial-gradient(1px 1px at 20px 30px, #fff, transparent), radial-gradient(1px 1px at 90px 120px, #fff, transparent),
+  radial-gradient(1.5px 1.5px at 150px 60px, #fff, transparent), radial-gradient(1px 1px at 60px 180px, #fff, transparent),
+  radial-gradient(1px 1px at 180px 160px, #fff, transparent);
+  background-size: 211px 211px; }
+body::after { background:
+  radial-gradient(1.5px 1.5px at 40px 70px, #fff, transparent), radial-gradient(1px 1px at 250px 40px, #fff, transparent),
+  radial-gradient(2px 2px at 120px 250px, #e8d5de, transparent), radial-gradient(1px 1px at 300px 200px, #fff, transparent),
+  radial-gradient(1.5px 1.5px at 200px 310px, #fff, transparent), radial-gradient(1px 1px at 330px 330px, #fff, transparent);
+  background-size: 353px 353px; opacity: .85; }
+body { background: transparent; font-family: var(--fonte); font-size: 1.1rem; line-height: 1.75; color: var(--cor-texto); }
+h1, h2, h3 { font-family: var(--fonte-titulo); font-weight: 400; letter-spacing: 0; line-height: 1.15; }
+h2 { font-size: 1.9rem; margin-bottom: .5rem; }
+h2::after { content: ""; display: block; width: 40px; height: 2px; background: var(--cor-destaque); margin-top: .6rem; }
+p { margin-bottom: .8rem; }
+a { color: var(--cor-lilas); }
+:focus-visible { outline: 3px solid var(--cor-destaque); outline-offset: 3px; }
+
+/* ===== 3. COMPONENTES ===== */
+.container { max-width: 1100px; }
+.container.painel { width: 92%; }
+.painel { background: var(--painel); border: 1px solid var(--linha); border-radius: 20px; padding: 2rem 1.5rem; }
+/* Botões: usam o .btn do Bootstrap, com as nossas cores */
+.btn { --bs-btn-border-width: 2px; font-weight: 600; }
+.btn-primario { --bs-btn-color: #10111F; --bs-btn-bg: var(--cor-destaque); --bs-btn-border-color: var(--cor-destaque);
+  --bs-btn-hover-color: #10111F; --bs-btn-hover-bg: var(--cor-destaque-hover); --bs-btn-hover-border-color: var(--cor-destaque-hover);
+  --bs-btn-active-color: #10111F; --bs-btn-active-bg: var(--cor-destaque-hover); --bs-btn-active-border-color: var(--cor-destaque-hover); }
+.btn-contorno { --bs-btn-color: var(--cor-destaque); --bs-btn-border-color: var(--cor-destaque);
+  --bs-btn-hover-color: var(--cor-destaque); --bs-btn-hover-bg: var(--cor-superficie); --bs-btn-hover-border-color: var(--cor-destaque);
+  --bs-btn-active-color: var(--cor-destaque); --bs-btn-active-bg: var(--cor-superficie); --bs-btn-active-border-color: var(--cor-destaque); }
+.tag { display: inline-block; font-size: .85rem; padding: .1rem .8rem; border-radius: 999px; border: 1px solid var(--cor-borda); color: var(--cor-lilas); }
+.subtitulo { color: var(--cor-texto-suave); }
+/* Linha de destaques (colunas separadas por traços finos) */
+.destaques { display: grid; gap: 1.2rem; margin-top: 1.5rem; }
+.destaques > div { color: var(--cor-texto-suave); }
+.destaques b { display: block; font-size: 1.15rem; font-weight: 600; color: var(--cor-destaque); }
+
+/* ===== 4. SEÇÕES ===== */
+.topo { background: rgba(3, 4, 14, .95); border-bottom: 1px solid var(--linha); position: sticky; top: 0; z-index: 10; }
+.topo .container { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .4rem 1.5rem; padding: .8rem 0; }
+.logo { display: flex; align-items: center; gap: .7rem; font-size: 1.05rem; font-weight: 500; letter-spacing: .25em;
+        text-transform: uppercase; color: var(--cor-texto); text-decoration: none; }
+.logo::before { content: ""; width: 20px; height: 20px; background: var(--cor-destaque); clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); }
+.menu { list-style: none; display: flex; flex-wrap: wrap; gap: .2rem 1.2rem; }
+.menu a { color: var(--cor-texto); text-decoration: none; font-weight: 400; font-size: .95rem; }
+.menu a:hover { color: var(--cor-destaque); }
+
+.hero { position: relative; overflow: hidden; display: flex; align-items: center; min-height: 82vh; padding: 4rem 0 5rem; }
+.hero::before { content: ""; position: absolute; inset: 0;
+  background: radial-gradient(ellipse 80% 55% at 50% 115%, rgba(151,115,159,.36), transparent 70%),
+              radial-gradient(ellipse 35% 70% at 72% 35%, rgba(91,92,143,.18), transparent 70%); }
+.hero .container { position: relative; z-index: 1; }
+.chamada { display: block; color: var(--cor-lilas); letter-spacing: .3em; text-transform: uppercase; font-size: .85rem; font-weight: 500; }
+.chamada::before { content: ""; display: block; width: 50px; height: 2px; background: var(--cor-destaque); margin-bottom: 1rem; }
+.hero h1 { font-size: clamp(3.4rem, 10vw, 6.4rem); letter-spacing: -.01em; margin: .4rem 0 .6rem; }
+.hero h1::after { content: ""; display: inline-block; width: .28em; height: .28em; margin-left: .2em; vertical-align: .7em; background: var(--cor-destaque); clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); }
+.hero .frase { font-size: 1.4rem; max-width: 20ch; line-height: 1.5; margin-bottom: 1.6rem; }
+.dados { list-style: none; margin-bottom: 1.8rem; }
+.dados li { display: flex; gap: .8rem; align-items: flex-start; margin-bottom: .6rem; }
+.dados svg { flex: none; width: 22px; height: 22px; margin-top: .2rem; color: var(--cor-destaque); }
+.botoes { display: flex; flex-wrap: wrap; gap: .8rem; }
+.saturno-grande { position: absolute; right: -6%; top: 50%; transform: translateY(-55%); width: min(48vw, 560px); height: auto; pointer-events: none; }
+.rolar { position: absolute; left: 50%; bottom: 1.2rem; transform: translateX(-50%); width: 22px; height: 34px; border: 2px solid var(--cor-lilas); border-radius: 12px; z-index: 1; }
+.rolar::after { content: ""; position: absolute; left: 50%; top: 6px; width: 3px; height: 7px; margin-left: -1.5px; border-radius: 2px; background: var(--cor-lilas); }
+
+.secao { padding: 1rem 0; }
+.secao:last-of-type { padding-bottom: 2rem; }
+
+/* Planetas desenhados em CSS */
+.planetas { margin-top: 1.6rem; text-align: center; }
+.planetas strong { display: block; margin-top: .6rem; font-size: 1.1rem; font-weight: 600; }
+.planetas small { color: var(--cor-lilas); }
+.astro { display: block; width: auto; max-width: 100%; max-height: 92px; margin: 0 auto; }
+.orbe { width: 72px; height: 72px; border-radius: 50%; margin: 0 auto; position: relative; }
+.saturno { background: radial-gradient(circle at 35% 30%, #f6e7bd, #c9a86a 60%, #7d6238); }
+.saturno::after { content: ""; position: absolute; left: -22px; top: 26px; width: 116px; height: 24px;
+  border: 5px solid rgba(214,186,128,.85); border-radius: 50%; transform: rotate(-18deg); }
+.jupiter { background: repeating-linear-gradient(180deg, #e6cba8 0 8px, #b98a62 8px 14px, #f0e2c8 14px 22px); box-shadow: inset -12px -8px 18px rgba(0,0,0,.55); }
+.marte { background: radial-gradient(circle at 35% 30%, #e8926a, #b5502e 62%, #64261a); }
+.via { background: linear-gradient(125deg, #1F2451 20%, #B79BC2 50%, #1F2451 80%); border: 1px solid var(--linha); }
+.nebulosa { background: radial-gradient(circle at 40% 40%, #c48fcf, #6b5aa8 50%, #1F2451 75%); }
+
+/* Equipe */
+.equipe { margin-top: .6rem; }
+.pessoa { text-align: center; }
+.avatar { width: 150px; height: 150px; border-radius: 50%; object-fit: cover; border: 3px solid var(--cor-destaque); margin-bottom: .8rem; }
+.pessoa strong { display: block; font-size: 1.35rem; font-weight: 600; }
+.pessoa span { color: var(--cor-lilas); }
+
+/* Formulário */
+.formulario { display: grid; gap: 1rem; max-width: 520px; margin-top: 1.5rem; }
+
+.rodape { background: rgba(3, 4, 14, .95); border-top: 1px solid var(--linha); padding: 2.5rem 0; text-align: center; color: var(--cor-texto-suave); }
+.rodape strong { font-size: 1.3rem; letter-spacing: .1em; text-transform: uppercase; color: var(--cor-destaque); }
+
+/* ===== 5. MEDIA QUERIES (mobile-first) ===== */
+@media (max-width: 767px) { .saturno-grande { width: 70vw; opacity: .35; right: -15%; } .rolar { display: none; } }
+@media (min-width: 768px) {          /* Tablet */
+  .destaques { grid-template-columns: repeat(3, 1fr); gap: 0; }
+  .destaques > div { padding: 0 1.2rem; border-left: 1px solid var(--linha); }
+  .destaques > div:first-child { padding-left: 0; border-left: 0; }
+  .planetas { grid-template-columns: repeat(3, 1fr); }
+  .equipe { grid-template-columns: repeat(2, 1fr); }
+  .painel { padding: 2.2rem 2.2rem; }
+  .hero { padding: 6rem 0 5rem; }
+}
+@media (min-width: 1024px) {         /* Desktop */
+  .planetas { grid-template-columns: repeat(6, 1fr); }
+  h2 { font-size: 2.3rem; }
+}
+
+/* Lista de destaques com ícones (seção Sobre) */
+.sobre-grid { display: grid; gap: 1.6rem; }
+.itens { list-style: none; display: grid; gap: 1.2rem; }
+.itens li { display: flex; gap: 1rem; align-items: center; }
+.itens .ic { flex: none; width: 52px; height: 52px; border-radius: 50%; border: 1.5px solid var(--cor-destaque); display: flex; align-items: center; justify-content: center; color: var(--cor-destaque); }
+.itens .ic svg { width: 26px; height: 26px; }
+.itens b { display: block; font-weight: 500; font-size: 1.15rem; }
+.itens span { color: var(--cor-texto-suave); font-size: .98rem; }
+.menu a { padding-bottom: .3rem; border-bottom: 2px solid transparent; }
+.menu a:hover { border-color: var(--cor-destaque); }
+@media (min-width: 768px) {
+  .sobre-grid { grid-template-columns: 1.2fr 1fr; gap: 3rem; align-items: center; }
+  .itens { padding-left: 2.5rem; border-left: 1px solid var(--linha); }
+}
+
+/* Início centralizado */
+.hero { text-align: center; }
+.chamada::before { margin: 0 auto 1rem; }
+.hero .frase { margin: 0 auto 1.4rem; max-width: 22ch; }
+.dados li { justify-content: center; }
+.selos { display: flex; justify-content: center; gap: .6rem; margin-bottom: 1.6rem; }
+.botoes { justify-content: center; }
+@media (min-width: 768px) { .saturno-grande { right: -5%; width: min(34vw, 440px); opacity: .6; } }
+
+/* Bloco "O céu como você nunca viu" (centralizado) */
+.centro { text-align: center; }
+.centro h2::after { margin-left: auto; margin-right: auto; }
+.intro { max-width: 60ch; margin: .9rem auto 0; }
+.icones3 { list-style: none; display: flex; justify-content: center; flex-wrap: wrap; gap: 1.5rem 3rem; margin-top: 1.8rem; }
+.icones3 li { display: flex; flex-direction: column; align-items: center; gap: .6rem; font-weight: 500; }
+.icones3 .ic { width: 52px; height: 52px; border-radius: 50%; border: 1.5px solid var(--cor-destaque); display: flex; align-items: center; justify-content: center; color: var(--cor-destaque); }
+.icones3 .ic svg { width: 26px; height: 26px; }
+
+/* ===== Novo início: céu noturno com silhueta ===== */
+.logo { font-weight: 300; letter-spacing: .3em; }
+.hero { min-height: 560px; padding: 5rem 0 clamp(7rem, 17vw, 16rem); }
+.hero::before { background:
+  radial-gradient(ellipse 45% 42% at 50% 45%, rgba(3,4,12,.85), transparent 78%),   /* área limpa atrás do texto */
+  linear-gradient(112deg, transparent 30%, rgba(110,130,200,.14) 48%, rgba(150,120,170,.09) 56%, transparent 72%),
+  linear-gradient(180deg, transparent 60%, rgba(60,45,70,.45) 100%); }
+.hero .container { text-shadow: 0 0 16px rgba(3,4,12,.95), 0 0 4px rgba(3,4,12,.9); }
+.hero .btn { text-shadow: none; }
+.data-hero { display: flex; justify-content: center; align-items: center; gap: .6rem; letter-spacing: .22em; margin-bottom: 1.6rem; }
+.data-hero svg { width: 22px; height: 22px; color: var(--cor-destaque); }
+.silhueta { position: absolute; left: 0; bottom: 0; width: 100%; height: auto; display: block; z-index: 2; pointer-events: none; }
+.lua { position: absolute; right: 4%; top: 14%; width: 4em; height: 4em; font-size: clamp(11px, 1.2vw, 17px); border-radius: 50%;
+  transform: rotate(-18deg); box-shadow: inset -.85em 0 0 0 #cfd6e8, 0 0 2em rgba(180,195,230,.22); }
+.cadente { position: absolute; right: 11%; top: 27%; width: clamp(50px, 7vw, 110px); height: 2px; transform: rotate(-30deg);
+  background: linear-gradient(90deg, transparent, #fff); }
+.rolar { border-color: var(--cor-destaque); bottom: 2.4rem; z-index: 3; }
+.rolar::after { background: var(--cor-destaque); }
+@media (max-width: 767px) { .cadente { display: none; } }
+
+/* ===== Informações sem caixa ===== */
+.sem-caixa h2 { font-size: clamp(2rem, 4vw, 2.8rem); margin-bottom: 1.4rem; }
+.sem-caixa h2::after { display: none; }
+.sem-caixa h2::before { content: ""; display: block; width: 60px; height: 2px; background: var(--cor-destaque); margin-bottom: 1rem; }
+.info-grid { margin-top: .4rem; }
+.info-grid > div { display: flex; gap: .9rem; color: var(--cor-texto-suave); }
+.info-grid svg { flex: none; width: 26px; height: 26px; margin-top: .2rem; color: var(--cor-destaque); }
+.info-grid b { display: block; color: var(--cor-destaque); font-size: 1.2rem; font-weight: 500; }
+@media (min-width: 768px) {
+  .info-grid { grid-template-columns: repeat(3, 1fr); gap: 0; }
+  .info-grid > div { padding: 0 1.4rem; border-left: 1px solid var(--linha); }
+  .info-grid > div:first-child { padding-left: 0; border-left: 0; }
+}
+
+/* ===== Ajustes para o Bootstrap ===== */
+a:hover { color: var(--cor-destaque); }
+.topo .container { padding: .7rem .75rem; }
+.topo .navbar { padding: 0; }
+.navbar-brand.logo { margin-right: 1rem; padding: 0; color: var(--cor-texto); }
+.navbar-nav .nav-link { color: var(--cor-texto); font-size: .95rem; padding: .3rem 0; border-bottom: 2px solid transparent; }
+.navbar-nav .nav-link:hover, .navbar-nav .nav-link:focus { color: var(--cor-destaque); border-bottom-color: var(--cor-destaque); }
+.navbar-toggler { border-color: var(--linha); }
+.navbar-toggler:focus { box-shadow: 0 0 0 .2rem rgba(242, 200, 121, .35); }
+@media (max-width: 991px) { .navbar-nav { padding: .6rem 0 1rem; gap: .4rem; } }
+.form-label { font-weight: 600; }
+.form-control { background: var(--cor-fundo); color: var(--cor-texto); border: 1px solid var(--cor-borda); border-radius: 10px; padding: .7rem .9rem; }
+.form-control:focus { background: var(--cor-fundo); color: var(--cor-texto); border-color: var(--cor-destaque); box-shadow: 0 0 0 .2rem rgba(242, 200, 121, .25); }
+
+/* ===== Contagem regressiva, vagas e menu ativo ===== */
+.contagem { display: flex; flex-wrap: wrap; gap: .7rem; margin: .4rem 0 1.2rem; }
+.contagem > div { min-width: 72px; text-align: center; padding: .5rem .6rem; border: 1px solid var(--linha); border-radius: 12px; background: var(--cor-fundo); }
+.contagem b { display: block; font-family: var(--fonte-titulo); font-size: 1.8rem; font-weight: 400; color: var(--cor-destaque); line-height: 1.1; }
+.contagem span { font-size: .85rem; color: var(--cor-lilas); }
+.progress { height: 8px; background: var(--cor-superficie); }
+.progress-bar { background: var(--cor-destaque); }
+.navbar-nav .nav-link.active { color: var(--cor-destaque); border-bottom-color: var(--cor-destaque); }
+
+/* ===== Sanfona (FAQ), modal e lightbox ===== */
+.accordion { --bs-accordion-bg: transparent; --bs-accordion-color: var(--cor-texto); --bs-accordion-border-color: var(--linha);
+  --bs-accordion-btn-bg: transparent; --bs-accordion-btn-color: var(--cor-texto);
+  --bs-accordion-active-bg: rgba(31, 36, 81, .55); --bs-accordion-active-color: var(--cor-destaque);
+  --bs-accordion-btn-focus-box-shadow: 0 0 0 .2rem rgba(242, 200, 121, .25); }
+.accordion-button { font-family: var(--fonte); font-size: 1.1rem; }
+.accordion-body { color: var(--cor-texto-suave); }
+.modal-content { background: #0b0d24; color: var(--cor-texto); border: 1px solid var(--linha); border-radius: 20px; }
+.modal-header, .modal-footer { border-color: var(--linha); }
+.planetas a { display: block; }
+.planetas .astro { transition: transform .25s; cursor: zoom-in; }
+.planetas a:hover .astro { transform: scale(1.1); }
+
+/* ===== Lightbox (GLightbox): legenda legível sobre o fundo branco ===== */
+.glightbox-clean .gslide-title { color: #111; }
+.glightbox-clean .gslide-desc  { color: #444; }

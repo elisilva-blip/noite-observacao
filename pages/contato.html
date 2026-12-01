@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+  <title>Contato · Nós e o Céu</title>
+  <!-- Bootstrap 5 (carregado antes do CSS próprio, para o nosso estilo poder ajustar) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="topo">
+    <!-- Navbar do Bootstrap: vira menu "hambúrguer" no celular -->
+    <nav class="navbar navbar-expand-lg navbar-dark" aria-label="Menu principal">
+      <div class="container">
+        <a class="navbar-brand logo" href="../index.html">Nós e o Céu</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal" aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menuPrincipal">
+          <ul class="navbar-nav ms-auto gap-lg-4">
+          <li class="nav-item"><a class="nav-link" href="../index.html">Início</a></li>
+          <li class="nav-item"><a class="nav-link" href="sobre.html">O projeto</a></li>
+          <li class="nav-item"><a class="nav-link" href="contato.html">Contato</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+  <main>
+    <section class="secao">
+      <div class="container painel">
+        <h1>Contato</h1>
+        <p class="subtitulo">Dúvidas sobre o evento? Escreva para a gente.</p>
+        <form class="formulario" id="form-contato" action="#" method="post" novalidate>
+          <div class="mb-3"><label for="nome" class="form-label">Nome</label><input id="nome" class="form-control" type="text" name="nome" required></div>
+          <div class="mb-3"><label for="email" class="form-label">E-mail</label><input id="email" class="form-control" type="email" name="email" required></div>
+          <div class="mb-3"><label for="mensagem" class="form-label">Mensagem</label><input id="mensagem" class="form-control" type="text" name="mensagem" required></div>
+          <button class="btn btn-primario rounded-pill px-4 py-2" type="submit">Enviar mensagem</button>
+        </form>
+        <div class="destaques">
+          <div><b>E-mail</b>contato@noitedoceu.com.br</div>
+          <div><b>WhatsApp</b>(62) 90000-0000</div>
+          <div><b>Local</b>Observatório Estelar Horizon, BR-060, km 12, Reserva Ambiental de Goiânia</div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="rodape">
+    <div class="container">
+      <p><strong>Nós e o Céu</strong></p>
+      <p>Observatório Estelar Horizon · BR-060, km 12 · Reserva Ambiental de Goiânia</p>
+      <p>contato@noitedoceu.com.br · (62) 90000-0000 · @noitedoceu</p>
+      <p><small>Projeto acadêmico de Nathiele Silva · 2026<br>Imagens dos astros: NASA (com ESA, CSA e STScI)</small></p>
+    </div>
+  </footer>
+  <!-- jQuery (precisa vir antes dos scripts que o usam) -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <!-- Bootstrap JS (menu, modais, sanfona) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Nosso JavaScript e nossos efeitos com jQuery -->
+  <script src="../js/script.js"></script>
+  <script src="../js/efeitos.js"></script>
+</body>
+</html>

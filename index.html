@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+  <title>Nós e o Céu · Noite de Observação Astronômica</title>
+  <meta name="description" content="Noite de observação astronômica gratuita em 12 de dezembro de 2026, na Reserva Ambiental de Goiânia.">
+  <!-- Bootstrap 5 (carregado antes do CSS próprio, para o nosso estilo poder ajustar) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <!-- GLightbox: plug-in que amplia as imagens (lightbox) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox@3.3.0/dist/css/glightbox.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Cabeçalho e navegação -->
+  <header class="topo">
+    <!-- Navbar do Bootstrap: vira menu "hambúrguer" no celular -->
+    <nav class="navbar navbar-expand-lg navbar-dark" aria-label="Menu principal">
+      <div class="container">
+        <a class="navbar-brand logo" href="index.html">Nós e o Céu</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal" aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menuPrincipal">
+          <ul class="navbar-nav ms-auto gap-lg-4">
+          <li class="nav-item"><a class="nav-link" href="#sobre">Sobre</a></li>
+          <li class="nav-item"><a class="nav-link" href="#equipe">Palestrantes</a></li>
+          <li class="nav-item"><a class="nav-link" href="#astros">Astros</a></li>
+          <li class="nav-item"><a class="nav-link" href="#duvidas">Dúvidas</a></li>
+          <li class="nav-item"><a class="nav-link" href="#inscricao">Inscrição</a></li>
+          <li class="nav-item"><a class="nav-link" href="pages/sobre.html">O projeto</a></li>
+          <li class="nav-item"><a class="nav-link" href="pages/contato.html">Contato</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="titulo-hero">
+      <div class="lua" aria-hidden="true"></div>
+      <div class="cadente" aria-hidden="true"></div>
+      <div class="container">
+        <p class="chamada">Noite de Observação Astronômica</p>
+        <h1 id="titulo-hero">Nós e o Céu</h1>
+        <p class="frase">Uma noite, um telescópio e o céu inteiro esperando por você.</p>
+        <p class="data-hero"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>12 DEZ · 19H</span></p>
+        <div class="botoes">
+          <a class="btn btn-primario rounded-pill px-4 py-2" href="#inscricao">Quero participar →</a>
+          <a class="btn btn-contorno rounded-pill px-4 py-2" href="#astros">Ver o que vamos observar →</a>
+        </div>
+      </div>
+      <a class="rolar" href="#sobre" aria-label="Rolar para baixo"></a>
+      <!-- Silhueta do horizonte: morros, telescópio e árvores -->
+      <svg class="silhueta" viewBox="0 0 1000 150" aria-hidden="true"><g fill="#020309"><path d="M0 150V108Q120 92 260 106T520 100T760 96T1000 88V150z"/><g transform="translate(125 78) rotate(-28)"><rect x="-12" y="-10" width="92" height="20" rx="5"/><rect x="76" y="-7" width="16" height="14"/><rect x="-26" y="-5" width="16" height="10"/></g><path d="M122 88L100 150M122 88L146 150M122 88V150" stroke="#020309" stroke-width="6" fill="none"/><path d="M800 150L815 70L830 150zM835 150L853 55L871 150zM880 150L895 85L910 150zM925 150L943 60L961 150zM965 150L978 95L992 150zM770 150L782 95L794 150z"/></g></svg>
+    </section>
+
+    <!-- Sobre o evento -->
+    <section class="secao" id="sobre" aria-labelledby="titulo-sobre">
+      <div class="container painel centro">
+        <h2 id="titulo-sobre">O céu como você nunca viu</h2>
+        <p class="intro">Há um universo inteiro sobre a nossa cabeça, esperando para ser visto. Nesta noite gratuita, você observa Saturno, Júpiter, constelações e a Via Láctea pelos telescópios, guiado por dois palestrantes.</p>
+        <ul class="icones3">
+          <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13l12-6 2 4-12 6z"/><path d="M17 11l4-2M10 15l-2 6M10 15l3 6"/></svg></span>Telescópios</li>
+          <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><circle cx="17" cy="9" r="2.2"/><path d="M17 14c2.6 0 4.5 2 4.5 5"/></svg></span>Todas as idades</li>
+          <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></span>Céu escuro</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Palestrantes -->
+    <section class="secao" id="equipe" aria-labelledby="titulo-equipe">
+      <div class="container painel">
+        <h2 id="titulo-equipe">Palestrantes da noite</h2>
+        <div class="equipe row g-4 justify-content-center">
+          <figure class="pessoa col-12 col-md-6">
+            <img class="avatar" src="img/nathiele.jpg" alt="Nathiele Silva ao lado de um telescópio" width="150" height="150">
+            <figcaption><strong>Nathiele Silva</strong><span>Palestrante e operadora de telescópio</span></figcaption>
+          </figure>
+          <figure class="pessoa col-12 col-md-6">
+            <img class="avatar" src="img/murilo.jpg" alt="Prof. Me. Murilo Reis Brito sorrindo" width="150" height="150">
+            <figcaption><strong>Prof. Me. Murilo Reis Brito</strong><span>Professor de Física e Mestre em Astronomia</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- O que vamos observar -->
+    <section class="secao" id="astros" aria-labelledby="titulo-astros">
+      <div class="container painel">
+        <h2 id="titulo-astros">O que vamos observar</h2>
+        <ul class="planetas row row-cols-2 row-cols-md-3 row-cols-lg-6 g-4 list-unstyled">
+          <li class="col"><a href="img/grande/saturno.webp" class="glightbox" data-gallery="astros" data-title="Saturno" data-description="O planeta dos anéis."><img class="astro" src="img/saturno.webp" alt="Saturno com seus anéis, em imagem do telescópio Webb"></a><strong>Saturno</strong><small>Telescópio</small></li>
+          <li class="col"><a href="img/grande/jupiter.webp" class="glightbox" data-gallery="astros" data-title="Júpiter" data-description="O gigante e suas luas."><img class="astro" src="img/jupiter.webp" alt="Júpiter com a Grande Mancha Vermelha"></a><strong>Júpiter</strong><small>Telescópio</small></li>
+          <li class="col"><a href="img/grande/marte.webp" class="glightbox" data-gallery="astros" data-title="Marte" data-description="O planeta vermelho de perto."><img class="astro" src="img/marte.webp" alt="Marte, o planeta vermelho"></a><strong>Marte</strong><small>Telescópio</small></li>
+          <li class="col">
+            <a href="img/grande/constelacoes.webp" class="glightbox" data-gallery="astros" data-title="Constelações" data-description="Aprenda a se guiar pelas estrelas."><img class="astro" src="img/constelacoes.webp" alt="Estrelas brilhantes de uma constelação no céu escuro"></a><strong>Constelações</strong><small>Olho nu</small></li>
+          <li class="col"><a href="img/grande/via_lactea.webp" class="glightbox" data-gallery="astros" data-title="Via Láctea" data-description="A faixa de estrelas da nossa galáxia."><img class="astro" src="img/via_lactea.webp" alt="A faixa da Via Láctea no céu noturno"></a><strong>Via Láctea</strong><small>Olho nu</small></li>
+          <li class="col"><a href="img/grande/nebulosa.webp" class="glightbox" data-gallery="astros" data-title="Nebulosas" data-description="Nuvens de gás brilhando no escuro."><img class="astro" src="img/nebulosa.webp" alt="Nebulosa do Anel Sul, em imagem do telescópio Webb"></a><strong>Nebulosas</strong><small>Telescópio</small></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Informações -->
+    <section class="secao" id="informacoes" aria-labelledby="titulo-info">
+      <div class="container sem-caixa">
+        <h2 id="titulo-info">Informações</h2>
+        <div class="info-grid row g-4">
+          <div class="col-12 col-md-4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span><b>Quando</b>Sábado, 12 de dezembro de 2026<br>19h às 22h</span></div>
+          <div class="col-12 col-md-4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span><b>Onde</b>Observatório Estelar Horizon<br>BR-060, km 12, Reserva Ambiental de Goiânia</span></div>
+          <div class="col-12 col-md-4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z"/></svg><span><b>Entrada</b>Gratuita, com inscrição<br>80 vagas</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dúvidas frequentes (sanfona do Bootstrap) -->
+    <section class="secao" id="duvidas" aria-labelledby="titulo-duvidas">
+      <div class="container sem-caixa">
+        <h2 id="titulo-duvidas">Dúvidas frequentes</h2>
+        <div class="accordion" id="faq">
+      <div class="accordion-item">
+        <h3 class="accordion-header">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq1" aria-expanded="false" aria-controls="faq1">Preciso entender de astronomia?</button>
+        </h3>
+        <div id="faq1" class="accordion-collapse collapse" data-bs-parent="#faq">
+          <div class="accordion-body">Não. Os dois palestrantes explicam tudo em linguagem simples e tiram todas as suas dúvidas.</div>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <h3 class="accordion-header">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2" aria-expanded="false" aria-controls="faq2">Crianças podem participar?</button>
+        </h3>
+        <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faq">
+          <div class="accordion-body">Sim. O evento é para todas as idades.</div>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <h3 class="accordion-header">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3" aria-expanded="false" aria-controls="faq3">A entrada tem custo?</button>
+        </h3>
+        <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faq">
+          <div class="accordion-body">Não. É gratuita, mas as 80 vagas precisam ser reservadas pela inscrição.</div>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <h3 class="accordion-header">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4" aria-expanded="false" aria-controls="faq4">Como faço a minha inscrição?</button>
+        </h3>
+        <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faq">
+          <div class="accordion-body">Preencha o formulário no fim da página. A confirmação aparece na hora.</div>
+        </div>
+      </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Inscrição -->
+    <section class="secao" id="inscricao" aria-labelledby="titulo-insc">
+      <div class="container painel">
+        <h2 id="titulo-insc">Garanta sua vaga</h2>
+        <p class="subtitulo">Gratuito, com 80 vagas.</p>
+        <p class="mb-1">O evento começa em:</p>
+        <!-- Contagem regressiva (preenchida pelo JavaScript) -->
+        <div class="contagem" id="contagem" role="timer" aria-label="Tempo restante para o evento">
+          <div><b id="cd-dias">00</b><span>dias</span></div>
+          <div><b id="cd-horas">00</b><span>horas</span></div>
+          <div><b id="cd-min">00</b><span>min</span></div>
+          <div><b id="cd-seg">00</b><span>seg</span></div>
+        </div>
+        <!-- Contador de vagas -->
+        <p class="mb-2">Vagas restantes: <strong id="vagas-restantes">80</strong> de 80</p>
+        <div class="progress mb-4" role="progressbar" aria-label="Vagas preenchidas" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+          <div class="progress-bar" id="barra-vagas" style="width: 0%"></div>
+        </div>
+        <form class="formulario" id="form-inscricao" action="#" method="post" novalidate>
+          <div class="mb-3"><label for="nome" class="form-label">Nome completo</label><input id="nome" class="form-control" type="text" name="nome" required></div>
+          <div class="mb-3"><label for="email" class="form-label">E-mail</label><input id="email" class="form-control" type="email" name="email" required></div>
+          <div class="mb-3"><label for="telefone" class="form-label">Telefone (WhatsApp)</label><input id="telefone" class="form-control" type="tel" name="telefone" required></div>
+          <div class="mb-3"><label for="participantes" class="form-label">Número de participantes</label><input id="participantes" class="form-control" type="number" name="participantes" min="1" max="10" value="1" required></div>
+          <button class="btn btn-primario rounded-pill px-4 py-2" type="submit">Garantir minha vaga</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="container">
+      <p><strong>Nós e o Céu</strong></p>
+      <p>Observatório Estelar Horizon · BR-060, km 12 · Reserva Ambiental de Goiânia</p>
+      <p>contato@noitedoceu.com.br · (62) 90000-0000 · @noitedoceu</p>
+      <p><small>Projeto acadêmico de Nathiele Silva · 2026<br>Imagens dos astros: NASA (com ESA, CSA e STScI)</small></p>
+    </div>
+  </footer>
+  <!-- Modal de confirmação da inscrição (Bootstrap) -->
+  <div class="modal fade" id="modal-inscricao" tabindex="-1" aria-labelledby="titulo-modal" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title fs-4" id="titulo-modal">Inscrição confirmada!</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+        <div class="modal-body"><p class="mb-0" id="modal-texto"></p></div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-primario rounded-pill px-4" data-bs-dismiss="modal">Fechar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- jQuery (precisa vir antes dos scripts que o usam) -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <!-- Bootstrap JS (menu, modais, sanfona) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- GLightbox JS -->
+  <script src="https://cdn.jsdelivr.net/npm/glightbox@3.3.0/dist/js/glightbox.min.js"></script>
+  <!-- Nosso JavaScript e nossos efeitos com jQuery -->
+  <script src="js/script.js"></script>
+  <script src="js/efeitos.js"></script>
+</body>
+</html>
